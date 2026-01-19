@@ -38,4 +38,9 @@ export interface UpdateExportRequest {
     message?: string | null;
     error?: string | null;
     outputPath?: string | null;
+    assets?: {
+        kind: AssetKind;
+        path: string;
+        bytes?: number | null;
+    }[];
 }

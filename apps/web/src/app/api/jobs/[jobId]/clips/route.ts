@@ -9,9 +9,9 @@ interface RouteContext {
 }
 
 // GET /api/jobs/[jobId]/clips
-export async function GET(request: NextRequest, { params }: RouteContext) {
+export async function GET(request: NextRequest, { params }: { params: Promise<{ jobId: string }> }) {
     try {
-        const { jobId } = params;
+        const { jobId } = await params;
 
         const clips = await prisma.clip.findMany({
             where: { jobId },
@@ -31,9 +31,9 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
 }
 
 // POST /api/jobs/[jobId]/clips
-export async function POST(request: NextRequest, { params }: RouteContext) {
+export async function POST(request: NextRequest, { params }: { params: Promise<{ jobId: string }> }) {
     try {
-        const { jobId } = params;
+        const { jobId } = await params;
         const body = await request.json();
         const { startSec, endSec, name, includeSubtitles = true } = body;
 

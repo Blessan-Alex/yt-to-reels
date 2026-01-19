@@ -340,6 +340,7 @@ export const EditorShell: React.FC<EditorShellProps> = ({ jobId, jobState, sourc
                     <span className="text-xs text-gray-500 font-medium bg-gray-100 px-2 py-1 rounded-full">{clips.length}</span>
                 </div>
                 <ClipList
+                    jobId={jobId}
                     clips={clips}
                     onClipClick={(start) => handleSeek(start)}
                     isLoading={isLoadingClips}

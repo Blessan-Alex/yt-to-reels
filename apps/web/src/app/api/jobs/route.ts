@@ -37,6 +37,7 @@ export async function POST(request: Request) {
             ], {
                 detached: true,
                 stdio: "ignore", // Detach completely
+                cwd: path.resolve(process.cwd(), "../../"), // Run from root
                 env: { ...process.env } // Inherit env vars including NEXT_BASE_URL
             });
 

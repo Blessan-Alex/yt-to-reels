@@ -30,18 +30,23 @@ export async function GET(
         }
 
         // 3. Resolve path safely
-        // Base directory: <repo>/data/jobs
-        const baseDir = path.resolve(process.cwd(), "data", "jobs");
-        const filePath = path.resolve(process.cwd(), asset.path); // asset.path is relative e.g. "data/jobs/..."
+        // Worker runs from repo root, so paths are relative to repo root
+        // But Next.js runs from apps/web, so we need to resolve ../../
+        const projectRoot = path.resolve(process.cwd(), "../../");
+        const baseDir = path.resolve(projectRoot, "data", "jobs");
+        const filePath = path.resolve(projectRoot, asset.path); // asset.path is relative e.g. "data/jobs/..."
+
+        console.log(`[Asset] Serving: ${filePath}`);
 
         // Security check: ensure filePath is within baseDir
         if (!filePath.startsWith(baseDir)) {
-            console.error(`Security alert: Attempted path traversal. Asset: ${asset.path}, Resolved: ${filePath}`);
+            console.error(`Security alert: Attempted path traversal. Asset: ${asset.path}, Resolved: ${filePath}, Base: ${baseDir}`);
             return NextResponse.json({ error: "Access denied" }, { status: 403 });
         }
 
         // 4. Verify file exists
         if (!fs.existsSync(filePath)) {
+            console.error(`File not found: ${filePath}`);
             return NextResponse.json({ error: "File not found on disk" }, { status: 404 });
         }
 
