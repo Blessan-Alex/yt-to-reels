@@ -817,6 +817,7 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const JobScalarFieldEnum = {
   id: 'id',
   sourceUrl: 'sourceUrl',
+  quality: 'quality',
   title: 'title',
   durationSec: 'durationSec',
   state: 'state',

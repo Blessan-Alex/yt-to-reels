@@ -30,7 +30,8 @@ export default function EditorClient({ jobId }: EditorClientProps) {
             setJob(data);
             setPollError(null);
 
-            // Stop polling on terminal states
+            // Phase 3 note: We can stop polling on READY, but if we need post-READY updates later, adjust here.
+            // For now, READY is fine to stop polling as download is done.
             if (['READY', 'FAILED', 'CANCELED'].includes(data.state)) {
                 setIsPolling(false);
             }
@@ -70,6 +71,10 @@ export default function EditorClient({ jobId }: EditorClientProps) {
         );
     }
 
+    // Phase 3: Find source asset
+    const sourceAsset = job.assets?.find((a: any) => a.kind === 'SOURCE_MP4');
+    const sourceUrl = sourceAsset ? `/api/assets/${sourceAsset.id}` : null;
+
     return (
         <div className="flex flex-col min-h-screen bg-white">
             <JobStatusHeader
@@ -81,7 +86,7 @@ export default function EditorClient({ jobId }: EditorClientProps) {
                 isPolling={isPolling}
                 pollError={pollError}
             />
-            <EditorShell jobId={job.jobId} jobState={job.state} />
+            <EditorShell jobId={job.jobId} jobState={job.state} sourceUrl={sourceUrl} />
         </div>
     );
 }

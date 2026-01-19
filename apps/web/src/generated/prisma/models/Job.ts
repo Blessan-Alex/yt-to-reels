@@ -39,6 +39,7 @@ export type JobSumAggregateOutputType = {
 export type JobMinAggregateOutputType = {
   id: string | null
   sourceUrl: string | null
+  quality: string | null
   title: string | null
   durationSec: number | null
   state: $Enums.JobState | null
@@ -52,6 +53,7 @@ export type JobMinAggregateOutputType = {
 export type JobMaxAggregateOutputType = {
   id: string | null
   sourceUrl: string | null
+  quality: string | null
   title: string | null
   durationSec: number | null
   state: $Enums.JobState | null
@@ -65,6 +67,7 @@ export type JobMaxAggregateOutputType = {
 export type JobCountAggregateOutputType = {
   id: number
   sourceUrl: number
+  quality: number
   title: number
   durationSec: number
   state: number
@@ -90,6 +93,7 @@ export type JobSumAggregateInputType = {
 export type JobMinAggregateInputType = {
   id?: true
   sourceUrl?: true
+  quality?: true
   title?: true
   durationSec?: true
   state?: true
@@ -103,6 +107,7 @@ export type JobMinAggregateInputType = {
 export type JobMaxAggregateInputType = {
   id?: true
   sourceUrl?: true
+  quality?: true
   title?: true
   durationSec?: true
   state?: true
@@ -116,6 +121,7 @@ export type JobMaxAggregateInputType = {
 export type JobCountAggregateInputType = {
   id?: true
   sourceUrl?: true
+  quality?: true
   title?: true
   durationSec?: true
   state?: true
@@ -216,6 +222,7 @@ export type JobGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
 export type JobGroupByOutputType = {
   id: string
   sourceUrl: string
+  quality: string | null
   title: string | null
   durationSec: number | null
   state: $Enums.JobState
@@ -252,6 +259,7 @@ export type JobWhereInput = {
   NOT?: Prisma.JobWhereInput | Prisma.JobWhereInput[]
   id?: Prisma.StringFilter<"Job"> | string
   sourceUrl?: Prisma.StringFilter<"Job"> | string
+  quality?: Prisma.StringNullableFilter<"Job"> | string | null
   title?: Prisma.StringNullableFilter<"Job"> | string | null
   durationSec?: Prisma.FloatNullableFilter<"Job"> | number | null
   state?: Prisma.EnumJobStateFilter<"Job"> | $Enums.JobState
@@ -269,6 +277,7 @@ export type JobWhereInput = {
 export type JobOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   sourceUrl?: Prisma.SortOrder
+  quality?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrderInput | Prisma.SortOrder
   durationSec?: Prisma.SortOrderInput | Prisma.SortOrder
   state?: Prisma.SortOrder
@@ -289,6 +298,7 @@ export type JobWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.JobWhereInput[]
   NOT?: Prisma.JobWhereInput | Prisma.JobWhereInput[]
   sourceUrl?: Prisma.StringFilter<"Job"> | string
+  quality?: Prisma.StringNullableFilter<"Job"> | string | null
   title?: Prisma.StringNullableFilter<"Job"> | string | null
   durationSec?: Prisma.FloatNullableFilter<"Job"> | number | null
   state?: Prisma.EnumJobStateFilter<"Job"> | $Enums.JobState
@@ -306,6 +316,7 @@ export type JobWhereUniqueInput = Prisma.AtLeast<{
 export type JobOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   sourceUrl?: Prisma.SortOrder
+  quality?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrderInput | Prisma.SortOrder
   durationSec?: Prisma.SortOrderInput | Prisma.SortOrder
   state?: Prisma.SortOrder
@@ -327,6 +338,7 @@ export type JobScalarWhereWithAggregatesInput = {
   NOT?: Prisma.JobScalarWhereWithAggregatesInput | Prisma.JobScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Job"> | string
   sourceUrl?: Prisma.StringWithAggregatesFilter<"Job"> | string
+  quality?: Prisma.StringNullableWithAggregatesFilter<"Job"> | string | null
   title?: Prisma.StringNullableWithAggregatesFilter<"Job"> | string | null
   durationSec?: Prisma.FloatNullableWithAggregatesFilter<"Job"> | number | null
   state?: Prisma.EnumJobStateWithAggregatesFilter<"Job"> | $Enums.JobState
@@ -340,6 +352,7 @@ export type JobScalarWhereWithAggregatesInput = {
 export type JobCreateInput = {
   id?: string
   sourceUrl: string
+  quality?: string | null
   title?: string | null
   durationSec?: number | null
   state?: $Enums.JobState
@@ -357,6 +370,7 @@ export type JobCreateInput = {
 export type JobUncheckedCreateInput = {
   id?: string
   sourceUrl: string
+  quality?: string | null
   title?: string | null
   durationSec?: number | null
   state?: $Enums.JobState
@@ -374,6 +388,7 @@ export type JobUncheckedCreateInput = {
 export type JobUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  quality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   durationSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   state?: Prisma.EnumJobStateFieldUpdateOperationsInput | $Enums.JobState
@@ -391,6 +406,7 @@ export type JobUpdateInput = {
 export type JobUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  quality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   durationSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   state?: Prisma.EnumJobStateFieldUpdateOperationsInput | $Enums.JobState
@@ -408,6 +424,7 @@ export type JobUncheckedUpdateInput = {
 export type JobCreateManyInput = {
   id?: string
   sourceUrl: string
+  quality?: string | null
   title?: string | null
   durationSec?: number | null
   state?: $Enums.JobState
@@ -421,6 +438,7 @@ export type JobCreateManyInput = {
 export type JobUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  quality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   durationSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   state?: Prisma.EnumJobStateFieldUpdateOperationsInput | $Enums.JobState
@@ -434,6 +452,7 @@ export type JobUpdateManyMutationInput = {
 export type JobUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  quality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   durationSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   state?: Prisma.EnumJobStateFieldUpdateOperationsInput | $Enums.JobState
@@ -447,6 +466,7 @@ export type JobUncheckedUpdateManyInput = {
 export type JobCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   sourceUrl?: Prisma.SortOrder
+  quality?: Prisma.SortOrder
   title?: Prisma.SortOrder
   durationSec?: Prisma.SortOrder
   state?: Prisma.SortOrder
@@ -465,6 +485,7 @@ export type JobAvgOrderByAggregateInput = {
 export type JobMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   sourceUrl?: Prisma.SortOrder
+  quality?: Prisma.SortOrder
   title?: Prisma.SortOrder
   durationSec?: Prisma.SortOrder
   state?: Prisma.SortOrder
@@ -478,6 +499,7 @@ export type JobMaxOrderByAggregateInput = {
 export type JobMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   sourceUrl?: Prisma.SortOrder
+  quality?: Prisma.SortOrder
   title?: Prisma.SortOrder
   durationSec?: Prisma.SortOrder
   state?: Prisma.SortOrder
@@ -589,6 +611,7 @@ export type JobUpdateOneRequiredWithoutExportsNestedInput = {
 export type JobCreateWithoutAssetsInput = {
   id?: string
   sourceUrl: string
+  quality?: string | null
   title?: string | null
   durationSec?: number | null
   state?: $Enums.JobState
@@ -605,6 +628,7 @@ export type JobCreateWithoutAssetsInput = {
 export type JobUncheckedCreateWithoutAssetsInput = {
   id?: string
   sourceUrl: string
+  quality?: string | null
   title?: string | null
   durationSec?: number | null
   state?: $Enums.JobState
@@ -637,6 +661,7 @@ export type JobUpdateToOneWithWhereWithoutAssetsInput = {
 export type JobUpdateWithoutAssetsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  quality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   durationSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   state?: Prisma.EnumJobStateFieldUpdateOperationsInput | $Enums.JobState
@@ -653,6 +678,7 @@ export type JobUpdateWithoutAssetsInput = {
 export type JobUncheckedUpdateWithoutAssetsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  quality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   durationSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   state?: Prisma.EnumJobStateFieldUpdateOperationsInput | $Enums.JobState
@@ -669,6 +695,7 @@ export type JobUncheckedUpdateWithoutAssetsInput = {
 export type JobCreateWithoutSegmentsInput = {
   id?: string
   sourceUrl: string
+  quality?: string | null
   title?: string | null
   durationSec?: number | null
   state?: $Enums.JobState
@@ -685,6 +712,7 @@ export type JobCreateWithoutSegmentsInput = {
 export type JobUncheckedCreateWithoutSegmentsInput = {
   id?: string
   sourceUrl: string
+  quality?: string | null
   title?: string | null
   durationSec?: number | null
   state?: $Enums.JobState
@@ -717,6 +745,7 @@ export type JobUpdateToOneWithWhereWithoutSegmentsInput = {
 export type JobUpdateWithoutSegmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  quality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   durationSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   state?: Prisma.EnumJobStateFieldUpdateOperationsInput | $Enums.JobState
@@ -733,6 +762,7 @@ export type JobUpdateWithoutSegmentsInput = {
 export type JobUncheckedUpdateWithoutSegmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  quality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   durationSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   state?: Prisma.EnumJobStateFieldUpdateOperationsInput | $Enums.JobState
@@ -749,6 +779,7 @@ export type JobUncheckedUpdateWithoutSegmentsInput = {
 export type JobCreateWithoutClipsInput = {
   id?: string
   sourceUrl: string
+  quality?: string | null
   title?: string | null
   durationSec?: number | null
   state?: $Enums.JobState
@@ -765,6 +796,7 @@ export type JobCreateWithoutClipsInput = {
 export type JobUncheckedCreateWithoutClipsInput = {
   id?: string
   sourceUrl: string
+  quality?: string | null
   title?: string | null
   durationSec?: number | null
   state?: $Enums.JobState
@@ -797,6 +829,7 @@ export type JobUpdateToOneWithWhereWithoutClipsInput = {
 export type JobUpdateWithoutClipsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  quality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   durationSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   state?: Prisma.EnumJobStateFieldUpdateOperationsInput | $Enums.JobState
@@ -813,6 +846,7 @@ export type JobUpdateWithoutClipsInput = {
 export type JobUncheckedUpdateWithoutClipsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  quality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   durationSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   state?: Prisma.EnumJobStateFieldUpdateOperationsInput | $Enums.JobState
@@ -829,6 +863,7 @@ export type JobUncheckedUpdateWithoutClipsInput = {
 export type JobCreateWithoutExportsInput = {
   id?: string
   sourceUrl: string
+  quality?: string | null
   title?: string | null
   durationSec?: number | null
   state?: $Enums.JobState
@@ -845,6 +880,7 @@ export type JobCreateWithoutExportsInput = {
 export type JobUncheckedCreateWithoutExportsInput = {
   id?: string
   sourceUrl: string
+  quality?: string | null
   title?: string | null
   durationSec?: number | null
   state?: $Enums.JobState
@@ -877,6 +913,7 @@ export type JobUpdateToOneWithWhereWithoutExportsInput = {
 export type JobUpdateWithoutExportsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  quality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   durationSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   state?: Prisma.EnumJobStateFieldUpdateOperationsInput | $Enums.JobState
@@ -893,6 +930,7 @@ export type JobUpdateWithoutExportsInput = {
 export type JobUncheckedUpdateWithoutExportsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  quality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   durationSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   state?: Prisma.EnumJobStateFieldUpdateOperationsInput | $Enums.JobState
@@ -967,6 +1005,7 @@ export type JobCountOutputTypeCountExportsArgs<ExtArgs extends runtime.Types.Ext
 export type JobSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   sourceUrl?: boolean
+  quality?: boolean
   title?: boolean
   durationSec?: boolean
   state?: boolean
@@ -985,6 +1024,7 @@ export type JobSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
 export type JobSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   sourceUrl?: boolean
+  quality?: boolean
   title?: boolean
   durationSec?: boolean
   state?: boolean
@@ -998,6 +1038,7 @@ export type JobSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extension
 export type JobSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   sourceUrl?: boolean
+  quality?: boolean
   title?: boolean
   durationSec?: boolean
   state?: boolean
@@ -1011,6 +1052,7 @@ export type JobSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extension
 export type JobSelectScalar = {
   id?: boolean
   sourceUrl?: boolean
+  quality?: boolean
   title?: boolean
   durationSec?: boolean
   state?: boolean
@@ -1021,7 +1063,7 @@ export type JobSelectScalar = {
   updatedAt?: boolean
 }
 
-export type JobOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "sourceUrl" | "title" | "durationSec" | "state" | "progress" | "message" | "error" | "createdAt" | "updatedAt", ExtArgs["result"]["job"]>
+export type JobOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "sourceUrl" | "quality" | "title" | "durationSec" | "state" | "progress" | "message" | "error" | "createdAt" | "updatedAt", ExtArgs["result"]["job"]>
 export type JobInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assets?: boolean | Prisma.Job$assetsArgs<ExtArgs>
   segments?: boolean | Prisma.Job$segmentsArgs<ExtArgs>
@@ -1043,6 +1085,7 @@ export type $JobPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     sourceUrl: string
+    quality: string | null
     title: string | null
     durationSec: number | null
     state: $Enums.JobState
@@ -1480,6 +1523,7 @@ export interface Prisma__JobClient<T, Null = never, ExtArgs extends runtime.Type
 export interface JobFieldRefs {
   readonly id: Prisma.FieldRef<"Job", 'String'>
   readonly sourceUrl: Prisma.FieldRef<"Job", 'String'>
+  readonly quality: Prisma.FieldRef<"Job", 'String'>
   readonly title: Prisma.FieldRef<"Job", 'String'>
   readonly durationSec: Prisma.FieldRef<"Job", 'Float'>
   readonly state: Prisma.FieldRef<"Job", 'JobState'>

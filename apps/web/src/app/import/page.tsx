@@ -6,6 +6,7 @@ import { createJob } from '@/lib/api';
 
 export default function ImportPage() {
     const [sourceUrl, setSourceUrl] = useState('');
+    const [quality, setQuality] = useState('Best'); // Default
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const router = useRouter();
@@ -21,7 +22,9 @@ export default function ImportPage() {
         setError(null);
 
         try {
-            const { jobId } = await createJob(sourceUrl);
+            // If "Best" is selected, send undefined/null to backend or handle logic
+            const selectedQuality = quality === 'Best' ? undefined : quality;
+            const { jobId } = await createJob(sourceUrl, selectedQuality);
             router.push(`/editor/${jobId}`);
         } catch (err: any) {
             setError(err.message || 'An unexpected error occurred.');
@@ -57,12 +60,35 @@ export default function ImportPage() {
                                 className={`w-full px-4 py-3 bg-gray-50 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all ${error ? 'border-red-300 focus:ring-red-200' : 'border-gray-200'}`}
                                 disabled={loading}
                             />
-                            {error && (
-                                <p className="text-xs text-red-600 bg-red-50 p-2 rounded border border-red-100 animate-fadeIn">
-                                    {error}
-                                </p>
-                            )}
                         </div>
+
+                        {/* Quality Selection */}
+                        <div className="space-y-2">
+                            <label htmlFor="quality" className="text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                                Video Quality
+                            </label>
+                            <select
+                                id="quality"
+                                value={quality}
+                                onChange={(e) => setQuality(e.target.value)}
+                                className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
+                                disabled={loading}
+                            >
+                                <option value="Best">Best Available (Default)</option>
+                                <option value="2160p">2160p (4K)</option>
+                                <option value="1440p">1440p (2K)</option>
+                                <option value="1080p">1080p (HD)</option>
+                                <option value="720p">720p (HD)</option>
+                                <option value="480p">480p</option>
+                                <option value="360p">360p</option>
+                            </select>
+                        </div>
+
+                        {error && (
+                            <p className="text-xs text-red-600 bg-red-50 p-2 rounded border border-red-100 animate-fadeIn">
+                                {error}
+                            </p>
+                        )}
 
                         {/* Submit Button */}
                         <button

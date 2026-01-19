@@ -3,9 +3,10 @@ import React from 'react';
 type EditorShellProps = {
     jobId: string;
     jobState: string;
+    sourceUrl?: string | null;
 };
 
-export const EditorShell: React.FC<EditorShellProps> = ({ jobId, jobState }) => {
+export const EditorShell: React.FC<EditorShellProps> = ({ jobId, jobState, sourceUrl }) => {
     return (
         <div className="flex flex-col lg:flex-row h-[calc(100vh-64px)] overflow-hidden bg-gray-50">
 
@@ -34,12 +35,21 @@ export const EditorShell: React.FC<EditorShellProps> = ({ jobId, jobState }) => 
                 </div>
 
                 <div className="flex-1 flex flex-col items-center justify-center p-8">
-                    {/* Video Placeholder */}
+                    {/* Video Player or Placeholder */}
                     <div className="w-full max-w-4xl aspect-video bg-black rounded-lg shadow-lg flex items-center justify-center mb-8 relative overflow-hidden group">
-                        <div className="text-center text-gray-500">
-                            <p className="text-lg font-medium">Video preview coming in Phase 3</p>
-                            <p className="text-sm mt-2">Job ID: {jobId}</p>
-                        </div>
+                        {sourceUrl ? (
+                            <video
+                                src={sourceUrl}
+                                controls
+                                preload="metadata"
+                                className="w-full h-full object-contain"
+                            />
+                        ) : (
+                            <div className="text-center text-gray-500">
+                                <p className="text-lg font-medium">Video preview coming in Phase 3</p>
+                                <p className="text-sm mt-2">Job ID: {jobId}</p>
+                            </div>
+                        )}
                     </div>
 
                     {/* Controls Placeholder */}

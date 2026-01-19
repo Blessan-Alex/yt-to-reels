@@ -46,6 +46,7 @@ enum AssetKind {
 model Job {
   id          String   @id @default(cuid())
   sourceUrl   String
+  quality     String?
   title       String?
   durationSec Float?
   state       JobState @default(CREATED)
