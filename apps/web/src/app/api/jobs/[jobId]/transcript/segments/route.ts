@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { PostSegmentsRequest } from "@/lib/types";
 
 export async function POST(
     request: Request,
@@ -8,24 +7,49 @@ export async function POST(
 ) {
     try {
         const { jobId } = await params;
-        const body = (await request.json()) as PostSegmentsRequest;
+        const body = await request.json();
+        const { segments, batchIndex, batchCount, mode } = body;
 
-        if (!body.segments || !Array.isArray(body.segments)) {
-            return NextResponse.json({ error: "Invalid segments" }, { status: 400 });
+        // Validation
+        if (!segments || !Array.isArray(segments)) {
+            return NextResponse.json({ error: "Invalid segments format" }, { status: 400 });
         }
 
-        const count = await prisma.transcriptSegment.createMany({
-            data: body.segments.map((s) => ({
-                jobId,
-                startSec: s.startSec,
-                endSec: s.endSec,
-                text: s.text,
-            })),
+        const job = await prisma.job.findUnique({ where: { id: jobId } });
+        if (!job) {
+            return NextResponse.json({ error: "Job not found" }, { status: 404 });
+        }
+
+        // Handle replacement mode (clear existing)
+        if (mode === "replace" && batchIndex === 0) {
+            await prisma.transcriptSegment.deleteMany({
+                where: { jobId },
+            });
+        }
+
+        // Validate and format segments
+        const safeSegments = segments.map((s: any) => ({
+            jobId,
+            startSec: parseFloat(s.startSec),
+            endSec: parseFloat(s.endSec),
+            text: s.text?.trim() || "",
+        })).filter(s => s.endSec > s.startSec); // Basic sanity check
+
+        if (safeSegments.length > 0) {
+            await prisma.transcriptSegment.createMany({
+                data: safeSegments,
+            });
+        }
+
+        return NextResponse.json({
+            inserted: safeSegments.length,
+            mode,
+            batchIndex,
+            batchCount
         });
 
-        return NextResponse.json({ inserted: count.count });
     } catch (error) {
-        console.error("Error posting segments:", error);
+        console.error("Error saving transcript segments:", error);
         return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
     }
 }

@@ -3,6 +3,10 @@ import requests
 import time
 import os
 import sys
+import math
+import json
+from moviepy.editor import VideoFileClip
+from faster_whisper import WhisperModel
 from youtube_downloader import download_youtube_video_to_path
 
 def main():
@@ -37,6 +41,77 @@ def main():
 
     log(f"Started job {args.jobId}")
 
+    # Helper: Extract Audio
+    def extract_audio(video_path, audio_path):
+        log(f"Extracting audio from {video_path} to {audio_path}...")
+        try:
+            video = VideoFileClip(video_path)
+            video.audio.write_audiofile(audio_path, codec='pcm_s16le', verbose=False, logger=None)
+            video.close()
+            return True
+        except Exception as e:
+            log(f"Audio extraction failed: {e}")
+            raise e
+
+    # Helper: Transcribe
+    def transcribe_audio(audio_path, model_size="base.en"):
+        log(f"Transcribing audio (model: {model_size})...")
+        try:
+            model = WhisperModel(model_size, device="cpu", compute_type="int8")
+            segments, info = model.transcribe(audio_path, beam_size=5)
+            
+            # Convert generator to list and clean
+            result_segments = []
+            for segment in segments:
+                text = segment.text.strip()
+                if not text:
+                    continue
+                result_segments.append({
+                    "startSec": segment.start,
+                    "endSec": segment.end,
+                    "text": text
+                })
+            return result_segments
+        except Exception as e:
+            log(f"Transcription failed: {e}")
+            raise e
+
+    # Helper: Upload Batches
+    def upload_transcript(job_id, segments, api_base_url):
+        batch_size = 200
+        total_batches = math.ceil(len(segments) / batch_size)
+        log(f"Uploading {len(segments)} segments in {total_batches} batches...")
+
+        url = f"{api_base_url}/api/jobs/{job_id}/transcript/segments"
+        
+        for i in range(total_batches):
+            batch = segments[i*batch_size : (i+1)*batch_size]
+            payload = {
+                "segments": batch,
+                "batchIndex": i,
+                "batchCount": total_batches,
+                "mode": "replace" if i == 0 else "append"
+            }
+            
+            # Retry logic
+            for attempt in range(3):
+                try:
+                    resp = requests.post(url, json=payload, timeout=10)
+                    resp.raise_for_status()
+                    break
+                except Exception as e:
+                    if attempt == 2:
+                        raise e
+                    time.sleep(0.5 * (2 ** attempt)) # Exponential backoff
+            
+            # Update progress
+            progress = 50 + int(45 * (i + 1) / total_batches)
+            requests.post(api_url, json={
+                "state": "TRANSCRIBING",
+                "progress": progress,
+                "message": f"Uploading transcript {i+1}/{total_batches}"
+            })
+
     # 2. Update to DOWNLOADING
     log("Status: DOWNLOADING")
     try:
@@ -69,14 +144,43 @@ def main():
         file_size = os.path.getsize(output_mp4_path)
         log(f"File size: {file_size} bytes")
 
+        # 3.5 Audio Extraction
+        audio_path = os.path.join(source_dir, "audio.wav")
+        extract_audio(output_mp4_path, audio_path)
+        
+        # Update status
+        requests.post(api_url, json={
+            "state": "AUDIO_EXTRACTING",
+            "progress": 50,
+            "message": "Audio extracted",
+            "assets": [
+                {"kind": "AUDIO_WAV", "path": f"data/jobs/{args.jobId}/source/audio.wav", "bytes": os.path.getsize(audio_path)}
+            ]
+        }).raise_for_status()
+
+        # 3.6 Transcription
+        requests.post(api_url, json={"state": "TRANSCRIBING", "progress": 50, "message": "Starting transcription..."})
+        
+        segments = transcribe_audio(audio_path)
+        
+        # Save local JSON cache
+        transcript_path = os.path.join(job_base_dir, "derived", "transcript.json")
+        os.makedirs(os.path.dirname(transcript_path), exist_ok=True)
+        with open(transcript_path, "w", encoding="utf-8") as f:
+            json.dump({"jobId": args.jobId, "language": "en", "segments": segments}, f, indent=2)
+
+        # Upload to API
+        upload_transcript(args.jobId, segments, base_url)
+
         # 4. Update to READY
         log("Status: READY")
         requests.post(api_url, json={
             "state": "READY",
             "progress": 100,
-            "message": "Video downloaded successfully",
+            "message": "Processing complete",
             "assets": [
-                {"kind": "SOURCE_MP4", "path": f"data/jobs/{args.jobId}/source/source.mp4", "bytes": file_size}
+                {"kind": "SOURCE_MP4", "path": f"data/jobs/{args.jobId}/source/source.mp4", "bytes": file_size},
+                {"kind": "TRANSCRIPT_JSON", "path": f"data/jobs/{args.jobId}/derived/transcript.json"}
             ]
         }).raise_for_status()
         
