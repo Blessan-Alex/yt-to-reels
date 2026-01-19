@@ -172,6 +172,41 @@ def main():
         # Upload to API
         upload_transcript(args.jobId, segments, base_url)
 
+        # 3.7 Embedding Indexing (Phase 9)
+        log("Status: INDEXING")
+        requests.post(api_url, json={
+            "state": "INDEXING",
+            "progress": 96,
+            "message": "Building search embeddings...",
+            "assets": [
+                {"kind": "SOURCE_MP4", "path": f"data/jobs/{args.jobId}/source/source.mp4", "bytes": file_size},
+                {"kind": "TRANSCRIPT_JSON", "path": f"data/jobs/{args.jobId}/derived/transcript.json"}
+            ]
+        }).raise_for_status()
+
+        # Run embedding indexer as subprocess
+        try:
+            import subprocess
+            indexer_script = os.path.join(os.path.dirname(__file__), "index_embeddings.py")
+            indexer_result = subprocess.run(
+                ["python", indexer_script, "--jobId", args.jobId, "--baseUrl", base_url],
+                capture_output=True,
+                text=True,
+                timeout=300  # 5 minute timeout
+            )
+            
+            if indexer_result.returncode != 0:
+                log(f"Indexer warning: {indexer_result.stderr}")
+            else:
+                log("Indexer completed successfully")
+                if indexer_result.stdout:
+                    for line in indexer_result.stdout.strip().split('\n'):
+                        log(f"  {line}")
+        except subprocess.TimeoutExpired:
+            log("Indexer timed out, continuing without embeddings")
+        except Exception as ie:
+            log(f"Indexer error (non-fatal): {ie}")
+
         # 4. Update to READY
         log("Status: READY")
         requests.post(api_url, json={

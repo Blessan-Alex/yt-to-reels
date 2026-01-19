@@ -7,13 +7,17 @@ export type ClipDto = {
     startSec: number;
     endSec: number;
     durationSec?: number;
+    includeSubtitles?: boolean;
+    cropMode?: 'AUTO' | 'MANUAL';
+    cropX?: number | null;
+    cropZoom?: number;
     createdAt: string;
 };
 
 type ClipListProps = {
     jobId: string;
     clips: ClipDto[];
-    onClipClick: (startSec: number, endSec: number) => void;
+    onClipClick: (clip: ClipDto) => void;
     isLoading?: boolean;
     activeClipId?: string | null;
 };
@@ -29,8 +33,23 @@ type ExportState = {
 export const ClipList: React.FC<ClipListProps> = ({ jobId, clips, onClipClick, isLoading, activeClipId }) => {
     // Local state to track exports per clip
     const [exports, setExports] = useState<Record<string, ExportState>>({});
+    // Local state for subtitle toggles (optimistic UI)
+    const [subtitleToggles, setSubtitleToggles] = useState<Record<string, boolean>>({});
 
-    // Polling effect
+    // Initialize subtitle toggles from clips
+    useEffect(() => {
+        const initialToggles: Record<string, boolean> = {};
+        clips.forEach(clip => {
+            if (subtitleToggles[clip.id] === undefined) {
+                initialToggles[clip.id] = clip.includeSubtitles ?? true;
+            }
+        });
+        if (Object.keys(initialToggles).length > 0) {
+            setSubtitleToggles(prev => ({ ...prev, ...initialToggles }));
+        }
+    }, [clips]);
+
+    // Polling effect for exports
     useEffect(() => {
         const activeUploads = Object.entries(exports).filter(([_, status]) =>
             ['CREATED', 'EXPORTING'].includes(status.state) && status.exportId !== 'pending'
@@ -65,10 +84,9 @@ export const ClipList: React.FC<ClipListProps> = ({ jobId, clips, onClipClick, i
     }, [exports]);
 
     const handleExport = async (e: React.MouseEvent, clipId: string) => {
-        e.stopPropagation(); // Prevent clip selection
+        e.stopPropagation();
 
         try {
-            // Optimistic set
             setExports(prev => ({
                 ...prev,
                 [clipId]: {
@@ -118,6 +136,32 @@ export const ClipList: React.FC<ClipListProps> = ({ jobId, clips, onClipClick, i
         }
     };
 
+    const handleSubtitleToggle = async (e: React.MouseEvent, clipId: string, currentValue: boolean) => {
+        e.stopPropagation();
+        const newValue = !currentValue;
+
+        // Optimistic update
+        setSubtitleToggles(prev => ({ ...prev, [clipId]: newValue }));
+
+        try {
+            const res = await fetch(`/api/clips/${clipId}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ includeSubtitles: newValue })
+            });
+
+            if (!res.ok) {
+                // Revert on error
+                setSubtitleToggles(prev => ({ ...prev, [clipId]: currentValue }));
+                console.error("Failed to update subtitle toggle");
+            }
+        } catch (err) {
+            // Revert on error
+            setSubtitleToggles(prev => ({ ...prev, [clipId]: currentValue }));
+            console.error("Failed to update subtitle toggle", err);
+        }
+    };
+
     if (isLoading && clips.length === 0) {
         return (
             <div className="flex-1 flex flex-col items-center justify-center text-gray-400">
@@ -144,11 +188,13 @@ export const ClipList: React.FC<ClipListProps> = ({ jobId, clips, onClipClick, i
             {clips.map((clip) => {
                 const duration = clip.endSec - clip.startSec;
                 const exportStatus = exports[clip.id];
+                const subtitlesEnabled = subtitleToggles[clip.id] ?? clip.includeSubtitles ?? true;
+                const isManualCrop = clip.cropMode === 'MANUAL';
 
                 return (
                     <div
                         key={clip.id}
-                        onClick={() => onClipClick(clip.startSec, clip.endSec)}
+                        onClick={() => onClipClick(clip)}
                         className={`
                             p-3 hover:bg-blue-50 cursor-pointer transition-colors duration-150 group flex flex-col gap-2
                             ${activeClipId === clip.id ? 'bg-blue-50 border-l-4 border-blue-500' : 'border-l-4 border-transparent'}
@@ -169,48 +215,85 @@ export const ClipList: React.FC<ClipListProps> = ({ jobId, clips, onClipClick, i
                                 <span>{formatTime(clip.endSec)}</span>
                             </div>
 
-                            {/* Export Actions */}
-                            <div className="flex items-center" onClick={(e) => e.stopPropagation()}>
-                                {!exportStatus && (
-                                    <button
-                                        onClick={(e) => handleExport(e, clip.id)}
-                                        className="text-xs bg-white hover:bg-gray-100 border border-gray-200 text-gray-600 px-2 py-1 rounded shadow-sm transition-colors"
-                                    >
-                                        Export
-                                    </button>
-                                )}
+                            <div className="flex items-center gap-2">
+                                {/* Framing Mode Badge */}
+                                <span className={`
+                                    text-[10px] font-medium px-1.5 py-0.5 rounded flex items-center gap-1
+                                    ${activeClipId === clip.id ? 'opacity-100' : 'opacity-70 group-hover:opacity-100'}
+                                    transition-opacity
+                                    ${isManualCrop
+                                        ? 'bg-purple-100 text-purple-700 border border-purple-200'
+                                        : 'bg-green-50 text-green-600 border border-green-200'}
+                                `}>
+                                    {isManualCrop ? 'Manual' : 'Auto'}
+                                </span>
 
-                                {exportStatus && ['CREATED', 'EXPORTING'].includes(exportStatus.state) && (
-                                    <div className="flex items-center space-x-2">
-                                        <div className="w-16 h-1.5 bg-gray-200 rounded-full overflow-hidden">
-                                            <div
-                                                className="h-full bg-blue-500 transition-all duration-500"
-                                                style={{ width: `${exportStatus.progress}%` }}
-                                            />
-                                        </div>
-                                        <span className="text-[10px] text-gray-500">{exportStatus.progress}%</span>
-                                    </div>
-                                )}
-
-                                {exportStatus && exportStatus.state === 'DONE' && exportStatus.downloadUrl && (
-                                    <a
-                                        href={exportStatus.downloadUrl}
-                                        download
-                                        className="text-xs bg-green-50 text-green-700 hover:bg-green-100 border border-green-200 px-2 py-1 rounded font-medium transition-colors"
-                                    >
-                                        Download
-                                    </a>
-                                )}
-
-                                {exportStatus && exportStatus.state === 'FAILED' && (
-                                    <span
-                                        className="text-xs text-red-500 cursor-help"
-                                        title={exportStatus.error || 'Unknown error'}
-                                    >
-                                        Failed
-                                    </span>
-                                )}
+                                {/* Subtitles Toggle */}
+                                <button
+                                    onClick={(e) => handleSubtitleToggle(e, clip.id, subtitlesEnabled)}
+                                    className={`
+                                        flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-medium
+                                        transition-all duration-200 border
+                                        ${subtitlesEnabled
+                                            ? 'bg-blue-50 text-blue-600 border-blue-200 hover:bg-blue-100'
+                                            : 'bg-white text-gray-400 border-gray-200 hover:bg-gray-50 hover:text-gray-500'}
+                                    `}
+                                    title={subtitlesEnabled ? "Subtitles enabled" : "Subtitles disabled"}
+                                >
+                                    <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M19 4H5a2 2 0 00-2 2v12a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zm-8 10H7v-2h4v2zm6 0h-4v-2h4v2zm0-4H7V8h10v2z" />
+                                    </svg>
+                                    <span>CC</span>
+                                    {subtitlesEnabled && (
+                                        <svg className="w-2.5 h-2.5" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                                        </svg>
+                                    )}
+                                </button>
                             </div>
+                        </div>
+
+                        {/* Export Actions */}
+                        <div className="flex items-center justify-end" onClick={(e) => e.stopPropagation()}>
+                            {!exportStatus && (
+                                <button
+                                    onClick={(e) => handleExport(e, clip.id)}
+                                    className="text-xs bg-white hover:bg-gray-100 border border-gray-200 text-gray-600 px-2 py-1 rounded shadow-sm transition-colors"
+                                >
+                                    Export
+                                </button>
+                            )}
+
+                            {exportStatus && ['CREATED', 'EXPORTING'].includes(exportStatus.state) && (
+                                <div className="flex items-center space-x-2">
+                                    <div className="w-16 h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                                        <div
+                                            className="h-full bg-blue-500 transition-all duration-500"
+                                            style={{ width: `${exportStatus.progress}%` }}
+                                        />
+                                    </div>
+                                    <span className="text-[10px] text-gray-500">{exportStatus.progress}%</span>
+                                </div>
+                            )}
+
+                            {exportStatus && exportStatus.state === 'DONE' && exportStatus.downloadUrl && (
+                                <a
+                                    href={exportStatus.downloadUrl}
+                                    download
+                                    className="text-xs bg-green-50 text-green-700 hover:bg-green-100 border border-green-200 px-2 py-1 rounded font-medium transition-colors"
+                                >
+                                    Download
+                                </a>
+                            )}
+
+                            {exportStatus && exportStatus.state === 'FAILED' && (
+                                <span
+                                    className="text-xs text-red-500 cursor-help"
+                                    title={exportStatus.error || 'Unknown error'}
+                                >
+                                    Failed
+                                </span>
+                            )}
                         </div>
                     </div>
                 );

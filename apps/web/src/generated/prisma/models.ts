@@ -11,6 +11,7 @@
 export type * from './models/Job'
 export type * from './models/Asset'
 export type * from './models/TranscriptSegment'
+export type * from './models/TranscriptChunk'
 export type * from './models/Clip'
 export type * from './models/Export'
 export type * from './commonInputTypes'

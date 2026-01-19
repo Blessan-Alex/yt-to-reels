@@ -59,6 +59,7 @@ model Job {
 
   assets      Asset[]
   segments    TranscriptSegment[]
+  chunks      TranscriptChunk[]
   clips       Clip[]
   exports     Export[]
 
@@ -90,6 +91,21 @@ model TranscriptSegment {
   job      Job     @relation(fields: [jobId], references: [id], onDelete: Cascade)
 
   @@index([jobId, startSec])
+}
+
+model TranscriptChunk {
+  id             Int      @id @default(autoincrement())
+  jobId          String
+  startSec       Float
+  endSec         Float
+  text           String
+  embeddingIndex Int
+  createdAt      DateTime @default(now())
+
+  job            Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId, startSec])
+  @@index([jobId, embeddingIndex])
 }
 
 model Clip {

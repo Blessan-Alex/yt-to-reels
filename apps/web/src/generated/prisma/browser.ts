@@ -33,6 +33,11 @@ export type Asset = Prisma.AssetModel
  */
 export type TranscriptSegment = Prisma.TranscriptSegmentModel
 /**
+ * Model TranscriptChunk
+ * 
+ */
+export type TranscriptChunk = Prisma.TranscriptChunkModel
+/**
  * Model Clip
  * 
  */

@@ -270,6 +270,7 @@ export type JobWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Job"> | Date | string
   assets?: Prisma.AssetListRelationFilter
   segments?: Prisma.TranscriptSegmentListRelationFilter
+  chunks?: Prisma.TranscriptChunkListRelationFilter
   clips?: Prisma.ClipListRelationFilter
   exports?: Prisma.ExportListRelationFilter
 }
@@ -288,6 +289,7 @@ export type JobOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   assets?: Prisma.AssetOrderByRelationAggregateInput
   segments?: Prisma.TranscriptSegmentOrderByRelationAggregateInput
+  chunks?: Prisma.TranscriptChunkOrderByRelationAggregateInput
   clips?: Prisma.ClipOrderByRelationAggregateInput
   exports?: Prisma.ExportOrderByRelationAggregateInput
 }
@@ -309,6 +311,7 @@ export type JobWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Job"> | Date | string
   assets?: Prisma.AssetListRelationFilter
   segments?: Prisma.TranscriptSegmentListRelationFilter
+  chunks?: Prisma.TranscriptChunkListRelationFilter
   clips?: Prisma.ClipListRelationFilter
   exports?: Prisma.ExportListRelationFilter
 }, "id">
@@ -363,6 +366,7 @@ export type JobCreateInput = {
   updatedAt?: Date | string
   assets?: Prisma.AssetCreateNestedManyWithoutJobInput
   segments?: Prisma.TranscriptSegmentCreateNestedManyWithoutJobInput
+  chunks?: Prisma.TranscriptChunkCreateNestedManyWithoutJobInput
   clips?: Prisma.ClipCreateNestedManyWithoutJobInput
   exports?: Prisma.ExportCreateNestedManyWithoutJobInput
 }
@@ -381,6 +385,7 @@ export type JobUncheckedCreateInput = {
   updatedAt?: Date | string
   assets?: Prisma.AssetUncheckedCreateNestedManyWithoutJobInput
   segments?: Prisma.TranscriptSegmentUncheckedCreateNestedManyWithoutJobInput
+  chunks?: Prisma.TranscriptChunkUncheckedCreateNestedManyWithoutJobInput
   clips?: Prisma.ClipUncheckedCreateNestedManyWithoutJobInput
   exports?: Prisma.ExportUncheckedCreateNestedManyWithoutJobInput
 }
@@ -399,6 +404,7 @@ export type JobUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assets?: Prisma.AssetUpdateManyWithoutJobNestedInput
   segments?: Prisma.TranscriptSegmentUpdateManyWithoutJobNestedInput
+  chunks?: Prisma.TranscriptChunkUpdateManyWithoutJobNestedInput
   clips?: Prisma.ClipUpdateManyWithoutJobNestedInput
   exports?: Prisma.ExportUpdateManyWithoutJobNestedInput
 }
@@ -417,6 +423,7 @@ export type JobUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assets?: Prisma.AssetUncheckedUpdateManyWithoutJobNestedInput
   segments?: Prisma.TranscriptSegmentUncheckedUpdateManyWithoutJobNestedInput
+  chunks?: Prisma.TranscriptChunkUncheckedUpdateManyWithoutJobNestedInput
   clips?: Prisma.ClipUncheckedUpdateManyWithoutJobNestedInput
   exports?: Prisma.ExportUncheckedUpdateManyWithoutJobNestedInput
 }
@@ -580,6 +587,20 @@ export type JobUpdateOneRequiredWithoutSegmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.JobUpdateToOneWithWhereWithoutSegmentsInput, Prisma.JobUpdateWithoutSegmentsInput>, Prisma.JobUncheckedUpdateWithoutSegmentsInput>
 }
 
+export type JobCreateNestedOneWithoutChunksInput = {
+  create?: Prisma.XOR<Prisma.JobCreateWithoutChunksInput, Prisma.JobUncheckedCreateWithoutChunksInput>
+  connectOrCreate?: Prisma.JobCreateOrConnectWithoutChunksInput
+  connect?: Prisma.JobWhereUniqueInput
+}
+
+export type JobUpdateOneRequiredWithoutChunksNestedInput = {
+  create?: Prisma.XOR<Prisma.JobCreateWithoutChunksInput, Prisma.JobUncheckedCreateWithoutChunksInput>
+  connectOrCreate?: Prisma.JobCreateOrConnectWithoutChunksInput
+  upsert?: Prisma.JobUpsertWithoutChunksInput
+  connect?: Prisma.JobWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.JobUpdateToOneWithWhereWithoutChunksInput, Prisma.JobUpdateWithoutChunksInput>, Prisma.JobUncheckedUpdateWithoutChunksInput>
+}
+
 export type JobCreateNestedOneWithoutClipsInput = {
   create?: Prisma.XOR<Prisma.JobCreateWithoutClipsInput, Prisma.JobUncheckedCreateWithoutClipsInput>
   connectOrCreate?: Prisma.JobCreateOrConnectWithoutClipsInput
@@ -621,6 +642,7 @@ export type JobCreateWithoutAssetsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   segments?: Prisma.TranscriptSegmentCreateNestedManyWithoutJobInput
+  chunks?: Prisma.TranscriptChunkCreateNestedManyWithoutJobInput
   clips?: Prisma.ClipCreateNestedManyWithoutJobInput
   exports?: Prisma.ExportCreateNestedManyWithoutJobInput
 }
@@ -638,6 +660,7 @@ export type JobUncheckedCreateWithoutAssetsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   segments?: Prisma.TranscriptSegmentUncheckedCreateNestedManyWithoutJobInput
+  chunks?: Prisma.TranscriptChunkUncheckedCreateNestedManyWithoutJobInput
   clips?: Prisma.ClipUncheckedCreateNestedManyWithoutJobInput
   exports?: Prisma.ExportUncheckedCreateNestedManyWithoutJobInput
 }
@@ -671,6 +694,7 @@ export type JobUpdateWithoutAssetsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   segments?: Prisma.TranscriptSegmentUpdateManyWithoutJobNestedInput
+  chunks?: Prisma.TranscriptChunkUpdateManyWithoutJobNestedInput
   clips?: Prisma.ClipUpdateManyWithoutJobNestedInput
   exports?: Prisma.ExportUpdateManyWithoutJobNestedInput
 }
@@ -688,6 +712,7 @@ export type JobUncheckedUpdateWithoutAssetsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   segments?: Prisma.TranscriptSegmentUncheckedUpdateManyWithoutJobNestedInput
+  chunks?: Prisma.TranscriptChunkUncheckedUpdateManyWithoutJobNestedInput
   clips?: Prisma.ClipUncheckedUpdateManyWithoutJobNestedInput
   exports?: Prisma.ExportUncheckedUpdateManyWithoutJobNestedInput
 }
@@ -705,6 +730,7 @@ export type JobCreateWithoutSegmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   assets?: Prisma.AssetCreateNestedManyWithoutJobInput
+  chunks?: Prisma.TranscriptChunkCreateNestedManyWithoutJobInput
   clips?: Prisma.ClipCreateNestedManyWithoutJobInput
   exports?: Prisma.ExportCreateNestedManyWithoutJobInput
 }
@@ -722,6 +748,7 @@ export type JobUncheckedCreateWithoutSegmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   assets?: Prisma.AssetUncheckedCreateNestedManyWithoutJobInput
+  chunks?: Prisma.TranscriptChunkUncheckedCreateNestedManyWithoutJobInput
   clips?: Prisma.ClipUncheckedCreateNestedManyWithoutJobInput
   exports?: Prisma.ExportUncheckedCreateNestedManyWithoutJobInput
 }
@@ -755,6 +782,7 @@ export type JobUpdateWithoutSegmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assets?: Prisma.AssetUpdateManyWithoutJobNestedInput
+  chunks?: Prisma.TranscriptChunkUpdateManyWithoutJobNestedInput
   clips?: Prisma.ClipUpdateManyWithoutJobNestedInput
   exports?: Prisma.ExportUpdateManyWithoutJobNestedInput
 }
@@ -772,6 +800,95 @@ export type JobUncheckedUpdateWithoutSegmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assets?: Prisma.AssetUncheckedUpdateManyWithoutJobNestedInput
+  chunks?: Prisma.TranscriptChunkUncheckedUpdateManyWithoutJobNestedInput
+  clips?: Prisma.ClipUncheckedUpdateManyWithoutJobNestedInput
+  exports?: Prisma.ExportUncheckedUpdateManyWithoutJobNestedInput
+}
+
+export type JobCreateWithoutChunksInput = {
+  id?: string
+  sourceUrl: string
+  quality?: string | null
+  title?: string | null
+  durationSec?: number | null
+  state?: $Enums.JobState
+  progress?: number
+  message?: string | null
+  error?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assets?: Prisma.AssetCreateNestedManyWithoutJobInput
+  segments?: Prisma.TranscriptSegmentCreateNestedManyWithoutJobInput
+  clips?: Prisma.ClipCreateNestedManyWithoutJobInput
+  exports?: Prisma.ExportCreateNestedManyWithoutJobInput
+}
+
+export type JobUncheckedCreateWithoutChunksInput = {
+  id?: string
+  sourceUrl: string
+  quality?: string | null
+  title?: string | null
+  durationSec?: number | null
+  state?: $Enums.JobState
+  progress?: number
+  message?: string | null
+  error?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assets?: Prisma.AssetUncheckedCreateNestedManyWithoutJobInput
+  segments?: Prisma.TranscriptSegmentUncheckedCreateNestedManyWithoutJobInput
+  clips?: Prisma.ClipUncheckedCreateNestedManyWithoutJobInput
+  exports?: Prisma.ExportUncheckedCreateNestedManyWithoutJobInput
+}
+
+export type JobCreateOrConnectWithoutChunksInput = {
+  where: Prisma.JobWhereUniqueInput
+  create: Prisma.XOR<Prisma.JobCreateWithoutChunksInput, Prisma.JobUncheckedCreateWithoutChunksInput>
+}
+
+export type JobUpsertWithoutChunksInput = {
+  update: Prisma.XOR<Prisma.JobUpdateWithoutChunksInput, Prisma.JobUncheckedUpdateWithoutChunksInput>
+  create: Prisma.XOR<Prisma.JobCreateWithoutChunksInput, Prisma.JobUncheckedCreateWithoutChunksInput>
+  where?: Prisma.JobWhereInput
+}
+
+export type JobUpdateToOneWithWhereWithoutChunksInput = {
+  where?: Prisma.JobWhereInput
+  data: Prisma.XOR<Prisma.JobUpdateWithoutChunksInput, Prisma.JobUncheckedUpdateWithoutChunksInput>
+}
+
+export type JobUpdateWithoutChunksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  quality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  durationSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  state?: Prisma.EnumJobStateFieldUpdateOperationsInput | $Enums.JobState
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assets?: Prisma.AssetUpdateManyWithoutJobNestedInput
+  segments?: Prisma.TranscriptSegmentUpdateManyWithoutJobNestedInput
+  clips?: Prisma.ClipUpdateManyWithoutJobNestedInput
+  exports?: Prisma.ExportUpdateManyWithoutJobNestedInput
+}
+
+export type JobUncheckedUpdateWithoutChunksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  quality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  durationSec?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  state?: Prisma.EnumJobStateFieldUpdateOperationsInput | $Enums.JobState
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assets?: Prisma.AssetUncheckedUpdateManyWithoutJobNestedInput
+  segments?: Prisma.TranscriptSegmentUncheckedUpdateManyWithoutJobNestedInput
   clips?: Prisma.ClipUncheckedUpdateManyWithoutJobNestedInput
   exports?: Prisma.ExportUncheckedUpdateManyWithoutJobNestedInput
 }
@@ -790,6 +907,7 @@ export type JobCreateWithoutClipsInput = {
   updatedAt?: Date | string
   assets?: Prisma.AssetCreateNestedManyWithoutJobInput
   segments?: Prisma.TranscriptSegmentCreateNestedManyWithoutJobInput
+  chunks?: Prisma.TranscriptChunkCreateNestedManyWithoutJobInput
   exports?: Prisma.ExportCreateNestedManyWithoutJobInput
 }
 
@@ -807,6 +925,7 @@ export type JobUncheckedCreateWithoutClipsInput = {
   updatedAt?: Date | string
   assets?: Prisma.AssetUncheckedCreateNestedManyWithoutJobInput
   segments?: Prisma.TranscriptSegmentUncheckedCreateNestedManyWithoutJobInput
+  chunks?: Prisma.TranscriptChunkUncheckedCreateNestedManyWithoutJobInput
   exports?: Prisma.ExportUncheckedCreateNestedManyWithoutJobInput
 }
 
@@ -840,6 +959,7 @@ export type JobUpdateWithoutClipsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assets?: Prisma.AssetUpdateManyWithoutJobNestedInput
   segments?: Prisma.TranscriptSegmentUpdateManyWithoutJobNestedInput
+  chunks?: Prisma.TranscriptChunkUpdateManyWithoutJobNestedInput
   exports?: Prisma.ExportUpdateManyWithoutJobNestedInput
 }
 
@@ -857,6 +977,7 @@ export type JobUncheckedUpdateWithoutClipsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assets?: Prisma.AssetUncheckedUpdateManyWithoutJobNestedInput
   segments?: Prisma.TranscriptSegmentUncheckedUpdateManyWithoutJobNestedInput
+  chunks?: Prisma.TranscriptChunkUncheckedUpdateManyWithoutJobNestedInput
   exports?: Prisma.ExportUncheckedUpdateManyWithoutJobNestedInput
 }
 
@@ -874,6 +995,7 @@ export type JobCreateWithoutExportsInput = {
   updatedAt?: Date | string
   assets?: Prisma.AssetCreateNestedManyWithoutJobInput
   segments?: Prisma.TranscriptSegmentCreateNestedManyWithoutJobInput
+  chunks?: Prisma.TranscriptChunkCreateNestedManyWithoutJobInput
   clips?: Prisma.ClipCreateNestedManyWithoutJobInput
 }
 
@@ -891,6 +1013,7 @@ export type JobUncheckedCreateWithoutExportsInput = {
   updatedAt?: Date | string
   assets?: Prisma.AssetUncheckedCreateNestedManyWithoutJobInput
   segments?: Prisma.TranscriptSegmentUncheckedCreateNestedManyWithoutJobInput
+  chunks?: Prisma.TranscriptChunkUncheckedCreateNestedManyWithoutJobInput
   clips?: Prisma.ClipUncheckedCreateNestedManyWithoutJobInput
 }
 
@@ -924,6 +1047,7 @@ export type JobUpdateWithoutExportsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assets?: Prisma.AssetUpdateManyWithoutJobNestedInput
   segments?: Prisma.TranscriptSegmentUpdateManyWithoutJobNestedInput
+  chunks?: Prisma.TranscriptChunkUpdateManyWithoutJobNestedInput
   clips?: Prisma.ClipUpdateManyWithoutJobNestedInput
 }
 
@@ -941,6 +1065,7 @@ export type JobUncheckedUpdateWithoutExportsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assets?: Prisma.AssetUncheckedUpdateManyWithoutJobNestedInput
   segments?: Prisma.TranscriptSegmentUncheckedUpdateManyWithoutJobNestedInput
+  chunks?: Prisma.TranscriptChunkUncheckedUpdateManyWithoutJobNestedInput
   clips?: Prisma.ClipUncheckedUpdateManyWithoutJobNestedInput
 }
 
@@ -952,6 +1077,7 @@ export type JobUncheckedUpdateWithoutExportsInput = {
 export type JobCountOutputType = {
   assets: number
   segments: number
+  chunks: number
   clips: number
   exports: number
 }
@@ -959,6 +1085,7 @@ export type JobCountOutputType = {
 export type JobCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assets?: boolean | JobCountOutputTypeCountAssetsArgs
   segments?: boolean | JobCountOutputTypeCountSegmentsArgs
+  chunks?: boolean | JobCountOutputTypeCountChunksArgs
   clips?: boolean | JobCountOutputTypeCountClipsArgs
   exports?: boolean | JobCountOutputTypeCountExportsArgs
 }
@@ -990,6 +1117,13 @@ export type JobCountOutputTypeCountSegmentsArgs<ExtArgs extends runtime.Types.Ex
 /**
  * JobCountOutputType without action
  */
+export type JobCountOutputTypeCountChunksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TranscriptChunkWhereInput
+}
+
+/**
+ * JobCountOutputType without action
+ */
 export type JobCountOutputTypeCountClipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ClipWhereInput
 }
@@ -1016,6 +1150,7 @@ export type JobSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   updatedAt?: boolean
   assets?: boolean | Prisma.Job$assetsArgs<ExtArgs>
   segments?: boolean | Prisma.Job$segmentsArgs<ExtArgs>
+  chunks?: boolean | Prisma.Job$chunksArgs<ExtArgs>
   clips?: boolean | Prisma.Job$clipsArgs<ExtArgs>
   exports?: boolean | Prisma.Job$exportsArgs<ExtArgs>
   _count?: boolean | Prisma.JobCountOutputTypeDefaultArgs<ExtArgs>
@@ -1067,6 +1202,7 @@ export type JobOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
 export type JobInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assets?: boolean | Prisma.Job$assetsArgs<ExtArgs>
   segments?: boolean | Prisma.Job$segmentsArgs<ExtArgs>
+  chunks?: boolean | Prisma.Job$chunksArgs<ExtArgs>
   clips?: boolean | Prisma.Job$clipsArgs<ExtArgs>
   exports?: boolean | Prisma.Job$exportsArgs<ExtArgs>
   _count?: boolean | Prisma.JobCountOutputTypeDefaultArgs<ExtArgs>
@@ -1079,6 +1215,7 @@ export type $JobPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   objects: {
     assets: Prisma.$AssetPayload<ExtArgs>[]
     segments: Prisma.$TranscriptSegmentPayload<ExtArgs>[]
+    chunks: Prisma.$TranscriptChunkPayload<ExtArgs>[]
     clips: Prisma.$ClipPayload<ExtArgs>[]
     exports: Prisma.$ExportPayload<ExtArgs>[]
   }
@@ -1490,6 +1627,7 @@ export interface Prisma__JobClient<T, Null = never, ExtArgs extends runtime.Type
   readonly [Symbol.toStringTag]: "PrismaPromise"
   assets<T extends Prisma.Job$assetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$assetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   segments<T extends Prisma.Job$segmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$segmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TranscriptSegmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  chunks<T extends Prisma.Job$chunksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$chunksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TranscriptChunkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   clips<T extends Prisma.Job$clipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$clipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   exports<T extends Prisma.Job$exportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$exportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1963,6 +2101,30 @@ export type Job$segmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.TranscriptSegmentScalarFieldEnum | Prisma.TranscriptSegmentScalarFieldEnum[]
+}
+
+/**
+ * Job.chunks
+ */
+export type Job$chunksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TranscriptChunk
+   */
+  select?: Prisma.TranscriptChunkSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TranscriptChunk
+   */
+  omit?: Prisma.TranscriptChunkOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TranscriptChunkInclude<ExtArgs> | null
+  where?: Prisma.TranscriptChunkWhereInput
+  orderBy?: Prisma.TranscriptChunkOrderByWithRelationInput | Prisma.TranscriptChunkOrderByWithRelationInput[]
+  cursor?: Prisma.TranscriptChunkWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TranscriptChunkScalarFieldEnum | Prisma.TranscriptChunkScalarFieldEnum[]
 }
 
 /**

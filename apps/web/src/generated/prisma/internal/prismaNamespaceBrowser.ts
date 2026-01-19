@@ -54,6 +54,7 @@ export const ModelName = {
   Job: 'Job',
   Asset: 'Asset',
   TranscriptSegment: 'TranscriptSegment',
+  TranscriptChunk: 'TranscriptChunk',
   Clip: 'Clip',
   Export: 'Export'
 } as const
@@ -109,6 +110,19 @@ export const TranscriptSegmentScalarFieldEnum = {
 } as const
 
 export type TranscriptSegmentScalarFieldEnum = (typeof TranscriptSegmentScalarFieldEnum)[keyof typeof TranscriptSegmentScalarFieldEnum]
+
+
+export const TranscriptChunkScalarFieldEnum = {
+  id: 'id',
+  jobId: 'jobId',
+  startSec: 'startSec',
+  endSec: 'endSec',
+  text: 'text',
+  embeddingIndex: 'embeddingIndex',
+  createdAt: 'createdAt'
+} as const
+
+export type TranscriptChunkScalarFieldEnum = (typeof TranscriptChunkScalarFieldEnum)[keyof typeof TranscriptChunkScalarFieldEnum]
 
 
 export const ClipScalarFieldEnum = {

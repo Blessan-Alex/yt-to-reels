@@ -1,9 +1,9 @@
 
-export async function createJob(sourceUrl: string): Promise<{ jobId: string }> {
+export async function createJob(sourceUrl: string, quality?: string): Promise<{ jobId: string }> {
     const res = await fetch("/api/jobs", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sourceUrl }),
+        body: JSON.stringify({ sourceUrl, quality }),
     });
 
     if (!res.ok) {

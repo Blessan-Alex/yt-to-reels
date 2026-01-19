@@ -387,6 +387,7 @@ export const ModelName = {
   Job: 'Job',
   Asset: 'Asset',
   TranscriptSegment: 'TranscriptSegment',
+  TranscriptChunk: 'TranscriptChunk',
   Clip: 'Clip',
   Export: 'Export'
 } as const
@@ -404,7 +405,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "job" | "asset" | "transcriptSegment" | "clip" | "export"
+    modelProps: "job" | "asset" | "transcriptSegment" | "transcriptChunk" | "clip" | "export"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -627,6 +628,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.TranscriptSegmentCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.TranscriptSegmentCountAggregateOutputType> | number
+        }
+      }
+    }
+    TranscriptChunk: {
+      payload: Prisma.$TranscriptChunkPayload<ExtArgs>
+      fields: Prisma.TranscriptChunkFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TranscriptChunkFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TranscriptChunkPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TranscriptChunkFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TranscriptChunkPayload>
+        }
+        findFirst: {
+          args: Prisma.TranscriptChunkFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TranscriptChunkPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TranscriptChunkFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TranscriptChunkPayload>
+        }
+        findMany: {
+          args: Prisma.TranscriptChunkFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TranscriptChunkPayload>[]
+        }
+        create: {
+          args: Prisma.TranscriptChunkCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TranscriptChunkPayload>
+        }
+        createMany: {
+          args: Prisma.TranscriptChunkCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TranscriptChunkCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TranscriptChunkPayload>[]
+        }
+        delete: {
+          args: Prisma.TranscriptChunkDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TranscriptChunkPayload>
+        }
+        update: {
+          args: Prisma.TranscriptChunkUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TranscriptChunkPayload>
+        }
+        deleteMany: {
+          args: Prisma.TranscriptChunkDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TranscriptChunkUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TranscriptChunkUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TranscriptChunkPayload>[]
+        }
+        upsert: {
+          args: Prisma.TranscriptChunkUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TranscriptChunkPayload>
+        }
+        aggregate: {
+          args: Prisma.TranscriptChunkAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTranscriptChunk>
+        }
+        groupBy: {
+          args: Prisma.TranscriptChunkGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TranscriptChunkGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TranscriptChunkCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TranscriptChunkCountAggregateOutputType> | number
         }
       }
     }
@@ -854,6 +929,19 @@ export const TranscriptSegmentScalarFieldEnum = {
 export type TranscriptSegmentScalarFieldEnum = (typeof TranscriptSegmentScalarFieldEnum)[keyof typeof TranscriptSegmentScalarFieldEnum]
 
 
+export const TranscriptChunkScalarFieldEnum = {
+  id: 'id',
+  jobId: 'jobId',
+  startSec: 'startSec',
+  endSec: 'endSec',
+  text: 'text',
+  embeddingIndex: 'embeddingIndex',
+  createdAt: 'createdAt'
+} as const
+
+export type TranscriptChunkScalarFieldEnum = (typeof TranscriptChunkScalarFieldEnum)[keyof typeof TranscriptChunkScalarFieldEnum]
+
+
 export const ClipScalarFieldEnum = {
   id: 'id',
   jobId: 'jobId',
@@ -1069,6 +1157,7 @@ export type GlobalOmitConfig = {
   job?: Prisma.JobOmit
   asset?: Prisma.AssetOmit
   transcriptSegment?: Prisma.TranscriptSegmentOmit
+  transcriptChunk?: Prisma.TranscriptChunkOmit
   clip?: Prisma.ClipOmit
   export?: Prisma.ExportOmit
 }
