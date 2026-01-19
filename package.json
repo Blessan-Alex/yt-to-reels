@@ -1,0 +1,14 @@
+{
+  "name": "yt-shorts-suite",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace apps/web run dev",
+    "dev": "npm run dev:web"
+  },
+  "dependencies": {
+    "@prisma/client": "^7.2.0"
+  }
+}

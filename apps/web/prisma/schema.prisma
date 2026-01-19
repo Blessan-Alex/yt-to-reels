@@ -1,0 +1,135 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum JobState {
+  CREATED
+  DOWNLOADING
+  DOWNLOADED
+  AUDIO_EXTRACTING
+  TRANSCRIBING
+  INDEXING
+  GENERATING_PREVIEW
+  READY
+  FAILED
+  CANCELED
+}
+
+enum ExportState {
+  CREATED
+  EXPORTING
+  DONE
+  FAILED
+  CANCELED
+}
+
+enum CropMode {
+  AUTO
+  MANUAL
+}
+
+enum AssetKind {
+  SOURCE_MP4
+  AUDIO_WAV
+  PREVIEW_VERTICAL_MP4
+  TRANSCRIPT_JSON
+  EMBEDDINGS_NPY
+  EXPORT_MP4
+  OTHER
+}
+
+model Job {
+  id          String   @id @default(cuid())
+  sourceUrl   String
+  title       String?
+  durationSec Float?
+  state       JobState @default(CREATED)
+  progress    Int      @default(0)
+  message     String?
+  error       String?
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  assets      Asset[]
+  segments    TranscriptSegment[]
+  clips       Clip[]
+  exports     Export[]
+
+  @@index([state])
+  @@index([createdAt])
+}
+
+model Asset {
+  id        String    @id @default(cuid())
+  jobId     String
+  kind      AssetKind
+  path      String
+  bytes     Int?
+  createdAt DateTime  @default(now())
+
+  job       Job       @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId])
+  @@index([jobId, kind])
+}
+
+model TranscriptSegment {
+  id       Int     @id @default(autoincrement())
+  jobId    String
+  startSec Float
+  endSec   Float
+  text     String
+
+  job      Job     @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId, startSec])
+}
+
+model Clip {
+  id               String   @id @default(cuid())
+  jobId            String
+  name             String?
+  startSec         Float
+  endSec           Float
+
+  cropMode         CropMode @default(AUTO)
+  cropX            Float?
+  cropZoom         Float    @default(1.0)
+
+  includeSubtitles Boolean  @default(true)
+
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  job              Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  exports          Export[]
+
+  @@index([jobId, startSec])
+}
+
+model Export {
+  id         String      @id @default(cuid())
+  jobId      String
+  clipId     String?
+
+  state      ExportState @default(CREATED)
+  progress   Int         @default(0)
+  message    String?
+  error      String?
+  outputPath String?
+
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  job        Job         @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  clip       Clip?       @relation(fields: [clipId], references: [id], onDelete: SetNull)
+
+  @@index([jobId])
+  @@index([state])
+}
